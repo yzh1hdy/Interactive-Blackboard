@@ -1,0 +1,86 @@
+html,body{background:#07110e!important;overflow:hidden!important;touch-action:none!important;-webkit-user-select:none!important;user-select:none!important}
+#canvas-container{position:absolute!important;inset:auto!important;overflow:visible;background:#0f261e;box-shadow:0 0 36px rgba(0,0,0,.45)}
+#webviewErrorScreen,#btn-hide,#pageNav,#pageTurnLeft,#pageTurnRight,#videoMenu,#btn-exit-video,#btn-capture,#btn-album,#timerContainer,#aboutDialog,#aboutVideoOverlay,#desmosContainer,#albumPanel,#doublePageMenu,#doublePageOverlay{display:none!important}
+#moreMenu button[onclick^="openDesmos"],#moreMenu button[onclick^="openTimer"],#moreMenu button[onclick^="toggleTransparentMode"],#moreMenu button[onclick^="showVideoMenuFromMore"],#moreMenu button[onclick^="showAbout"]{display:none!important}
+.grid-toggle[onclick="toggleBoxSelect()"]{display:none!important}
+.toolbar{left:calc(var(--remote-left,0px) + var(--remote-width,100vw)/2)!important;bottom:calc(var(--remote-bottom,0px) + 14px)!important}
+#pageNav{position:fixed!important;right:auto!important;left:calc(var(--remote-left,0px) + var(--remote-width,100vw) - 142px)!important;bottom:calc(var(--remote-bottom,0px) + 12px)!important;z-index:2147483646!important}
+#remote-status{position:fixed;z-index:2147483647;pointer-events:none;padding:7px 12px;border-radius:18px;background:rgba(4,17,13,.32);border:1px solid rgba(255,255,255,.08);color:#d8e7e0;font:12px 'HarmonyOS Sans SC Medium','Microsoft YaHei',sans-serif;backdrop-filter:blur(6px)}
+#remote-status:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:#ff8b80}
+#remote-status.online:before{background:#66d552;box-shadow:0 0 8px rgba(102,213,82,.5)}
+@media(max-width:700px){.toolbar{bottom:calc(var(--remote-bottom,0px) + 8px)!important}#pageNav{bottom:calc(var(--remote-bottom,0px) + 66px)!important}}
+
+#remote-rotate-root{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:hidden;background:#07110e}
+#remote-overlay{position:absolute;pointer-events:none;z-index:2147483645;border:0}
+#remote-rotate-root #toolbar{zoom:var(--remote-toolbar-scale,.78)!important;box-sizing:content-box!important;width:408px!important;min-width:408px!important;max-width:none!important;height:50px!important;gap:24px!important;padding:8px 21px!important;border-left:1px solid transparent!important;border-right:1px solid transparent!important;overflow:visible!important;flex:none!important}
+#remote-rotate-root #toolbar > div:not(.tool-highlight):not(#iconInvertLayer){flex:0 0 48px!important;width:48px!important;height:50px!important}
+#remote-rotate-root #toolbar > .tool-btn{flex:0 0 48px!important}
+#remote-rotate-root .tool-btn{width:48px!important;height:50px!important;min-width:48px!important;border-radius:16px!important}
+#remote-rotate-root .tool-btn img{width:25px!important;height:25px!important}
+#remote-rotate-root .tool-highlight{width:80px!important;height:54px!important;border-radius:34px!important}
+#remote-rotate-root .size-preset-btn{flex:0 0 auto!important;width:36px!important;height:36px!important}
+#remote-rotate-root .slider-clear-track{width:220px!important;height:48px!important;flex:0 0 auto!important}
+#remote-rotate-root .slider-clear-knob{width:40px!important;height:40px!important}
+@media(orientation:portrait) and (pointer:coarse){
+    #remote-rotate-root{width:100vh;height:100vw;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center center}
+}
+#remote-rotate-root .toolbar > div:not(.tool-highlight):not(#iconInvertLayer){position:relative;z-index:2!important}
+#remote-rotate-root .toolbar > .tool-highlight{position:absolute!important;z-index:1!important}
+#remote-rotate-root .toolbar > #iconInvertLayer{position:absolute!important;z-index:3!important}
+#remote-rotate-root .toolbar .pen-menu,
+#remote-rotate-root .toolbar .more-menu,
+#remote-rotate-root .toolbar .eraser-menu,
+#remote-rotate-root .toolbar .video-menu{z-index:2147483646!important;bottom:70px!important}
+
+#remote-control-surface{display:none;position:absolute;left:0;top:0;z-index:2147483640;background:#000;touch-action:none;cursor:crosshair}
+body.remote-control-active{background:#000!important}
+body.remote-control-active #remote-rotate-root{background:#000}
+body.remote-control-active #remote-rotate-root>:not(#remote-control-surface):not(#remote-control-video):not(#remote-status):not(#remote-control-dialog){display:none!important}
+body.remote-control-active #remote-control-surface{display:block}
+body.remote-control-active #remote-control-video{display:block}
+body.remote-control-active #remote-status{left:12px!important;top:12px!important;bottom:auto!important;display:flex;align-items:center;gap:10px;pointer-events:auto;padding:9px 12px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:rgba(0,0,0,.52);color:#fff;font:13px 'HarmonyOS Sans SC Medium','Microsoft YaHei',sans-serif;line-height:1;cursor:pointer;backdrop-filter:blur(8px)}
+body.remote-control-active #remote-status:before{display:none}
+body.remote-control-active #remote-status svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+body.remote-control-active #remote-status:active{background:rgba(255,255,255,.18)}
+
+/* 协同展台：网页端不开启摄像头，只显示相册、上传与批注工具 */
+body.remote-stage-active #btn-capture,body.remote-stage-active #btn-album{display:flex!important}
+body.remote-stage-active #btn-exit-video{display:flex!important}
+body.remote-stage-active #albumPanel{display:flex!important}
+#remote-rotate-root .tool-btn svg{width:25px!important;height:25px!important;pointer-events:none;stroke:#fff}
+#remote-stage-btn.active{background:rgba(102,213,82,.2)!important;border:1px solid rgba(102,213,82,.6)}
+/* 新增的小工具栏固定到舞台最左下角；只收紧容器，图标尺寸保持不变 */
+body.remote-stage-active #cameraToolbar{position:absolute!important;zoom:1!important;box-sizing:content-box!important;gap:3px!important;padding:4px!important;border-radius:20px!important}
+/* 小工具栏不随主工具栏 zoom / 窄屏媒体查询缩放，按钮与图标尺寸固定 */
+#remote-rotate-root #cameraToolbar .tool-btn{width:44px!important;height:46px!important;min-width:44px!important;max-width:44px!important;flex:0 0 44px!important;padding:0!important;border-radius:14px!important}
+#remote-rotate-root #cameraToolbar .tool-btn img,
+#remote-rotate-root #cameraToolbar .tool-btn svg{width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important;max-width:24px!important;max-height:24px!important;object-fit:contain;flex:none!important;pointer-events:none;stroke:#fff}
+/* 展台模式：主工具栏完全沿用普通模式的宽度、高度、间距、按钮与图标尺寸、居中位置和缩放，
+   唯一区别是把半透明毛玻璃背景换成深灰色。展台同时带 video-active，
+   会引入另一套浅色工具栏配色，下面逐项还原成普通模式的值。 */
+body.remote-stage-active.video-active #remote-rotate-root #toolbar::before{
+    background:rgba(51,54,58,.5)!important;border:0!important;
+    backdrop-filter:blur(8px) saturate(180%)!important;-webkit-backdrop-filter:blur(25px) saturate(180%)!important;
+    box-shadow:inset 0 1px 15px rgba(255,255,255,.05),inset 0 -1px 15px rgba(255,255,255,.05)!important
+}
+body.remote-stage-active.video-active #remote-rotate-root #toolbar{
+    box-shadow:0 14px 36px rgba(0,0,0,.32),0 0 4px 0 rgba(0,0,0,.35)!important
+}
+body.remote-stage-active.video-active #remote-rotate-root .tool-highlight{
+    background:rgba(255,255,255,.08)!important;border:0!important;
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+    box-shadow:inset 0 1px 15px rgba(255,255,255,.05),inset 0 -1px 15px rgba(255,255,255,.05),inset 0 1px 2px rgba(255,255,255,.15),inset 0 -1px 2px rgba(255,255,255,.15)!important
+}
+/* 浅色工具栏专用的反色图标层在深灰背景下会让图标发灰，展台下关掉 */
+body.remote-stage-active.video-active #remote-rotate-root #iconInvertLayer{display:none!important}
+body.remote-stage-active #remote-rotate-root #cameraToolbar .tool-btn{width:32px!important;height:34px!important;min-width:32px!important;max-width:32px!important;flex:0 0 32px!important;padding:0!important;border-radius:10px!important}
+body.remote-stage-active #remote-rotate-root #cameraToolbar .tool-btn img,
+body.remote-stage-active #remote-rotate-root #cameraToolbar .tool-btn svg{width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important;max-width:18px!important;max-height:18px!important;object-fit:contain;flex:none!important;pointer-events:none;stroke:#fff}
+body.remote-stage-active #album-photo-view.show{display:block!important}
+/* 上传进度/失败提示：位于旋转容器内，随页面元素方向一起旋转 */
+#uploadToast{position:absolute;left:50%;bottom:88px;z-index:2147483646;max-width:70%;padding:9px 16px;border-radius:20px;background:rgba(10,26,20,.82);border:1px solid rgba(255,255,255,.18);color:#eafff4;font:13px 'HarmonyOS Sans SC Medium','Microsoft YaHei',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;pointer-events:none;transform:translateX(-50%) translateY(8px);transition:opacity .2s ease,transform .2s ease}
+#uploadToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#uploadToast.error{background:rgba(120,26,26,.9);border-color:rgba(255,140,140,.45);color:#fff}
+@media(orientation:portrait) and (pointer:coarse){
+    body.remote-stage-active #albumPanel{height:100%;max-height:100%;top:0;bottom:auto}
+}
